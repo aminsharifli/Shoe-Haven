@@ -18,7 +18,7 @@ let products = [
 for (let i = 0; i < products.length; i++) {
   productsDiv.innerHTML += `
     <div class="product-card">
-      <div class="product-image">
+      <div class="product-image" onclick="showDetail(${products[i].id})" style="cursor:pointer;">
         <img src="${products[i].img}">
       </div>
       <div class="product-info">
@@ -97,4 +97,8 @@ function changeQty(index, amount) {
 function removeItem(index) {
   sebet.splice(index, 1);
   updateCart();
+}
+
+function showDetail(productId) {
+  window.location.href = "detail.html?id=" + productId;
 }
